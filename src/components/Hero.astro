@@ -1,0 +1,81 @@
+<div id='app'>
+  <div class='buttons'>
+    <button type='button' id='gravity-btn'> Toggle gravity </button>
+    <button type='button' id='colors-btn'> Random colors </button>
+  </div>
+  <canvas id='webgl-canvas'></canvas>
+</div>
+
+<style>
+  #app {
+    position: relative;
+    height: 100vh;
+  }
+
+  #webgl-canvas {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .buttons {
+    position: fixed;
+    width: 100%;
+    bottom: 15px;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  button,
+  a {
+    color: black;
+    font-family: 'Montserrat', serif;
+    font-size: 12px;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 5px;
+    border: 1px solid grey;
+    padding: 4px 8px;
+  }
+</style>
+
+<script>
+  import Spheres1Background from '@/utils/spheres1.cdn.min.js';
+
+  const bg = Spheres1Background(document.getElementById('webgl-canvas'), {
+    count: 300,
+    minSize: 0.3,
+    maxSize: 1,
+    gravity: 0.5
+  });
+
+  document.body.addEventListener('click', () => {
+    bg.spheres.setColors([
+      0xffffff * Math.random(),
+      0xffffff * Math.random(),
+      0xffffff * Math.random()
+    ]);
+  });
+
+  //document.body.addEventListener('keydown', (ev) => {
+  //  bg.spheres.config.gravity = bg.spheres.config.gravity === 0 ? 1 : 0
+  //})
+
+  // document.getElementById('gravity-btn').addEventListener('click', () => {
+  //   bg.spheres.config.gravity = bg.spheres.config.gravity === 0 ? 1 : 0;
+  // });
+
+  /*   document.getElementById('colors-btn').addEventListener('click', () => {
+    bg.spheres.setColors([
+      0xffffff * Math.random(),
+      0xffffff * Math.random(),
+      0xffffff * Math.random()
+    ]);
+  }); */
+</script>
